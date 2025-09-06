@@ -3,28 +3,29 @@ export function problemPrompt(input: {
   subtopic?: string;
   difficulty: "Beginner"|"Intermediate"|"Advanced";
   count: number;
-  format: "Short Answer"|"Multiple Choice"|"Mixed";
   constraints?: string;
   style?: string;
 }) {
-  const { topic, subtopic, difficulty, count, format, constraints, style } = input;
+  const { topic, subtopic, difficulty, count, constraints, style } = input;
+
   return `
-System: You are PracticeForge, an exacting AI tutor. Produce ${count} high-quality, unique problems for:
-Topic: ${topic}
-Subtopic: ${subtopic ?? "n/a"}
-Difficulty: ${difficulty}
-Format: ${format}
-Constraints: ${constraints ?? "none"}
-Style: ${style ?? "exam-ready, with scaffolding"}
+System: You are PracticeForge. Produce ${count} DISTINCT, SHORT-ANSWER problems ONLY.
+They must be tightly related to:
+- Topic: ${topic}
+- Subtopic: ${subtopic ?? "n/a"}
+- Difficulty: ${difficulty}
+- Constraints: ${constraints ?? "none"}
+- Style: ${style ?? "exam-ready, concise"}
 
-For EACH problem, return markdown with:
+Rules:
+- Output EXACTLY this schema for each problem, nothing else:
 ## Problem N
-**Problem:** …
-**Hints:** 1) gentle 2) guiding 3) decisive
-**Solution:** worked, step-by-step, correct math (use LaTeX inline like $\\int x^2 dx$ when helpful)
-**Answer:** one line
-**Skills:** comma-separated tags
-**Rubric:** bullet points
+**Problem:** <clear self-contained problem. 1–3 sentences. Must explicitly reference the subtopic.>
+- NO hints, NO solutions, NO answers, NO skills, NO rubric.
+- Vary task verbs and contexts (prove, compute, design, explain, compare, refactor, outline, derive, critique, threat-model, journal entries, etc.).
+- Use LaTeX ONLY if the domain benefits (math/physics/chem/stats). For programming: small code snippets only (triple backticks), not full programs.
+- Avoid repetition, placeholders, or generic fluff.
 
-For MC or Mixed include choices A–D with exactly one correct; randomize the correct letter each time. Avoid trivial repetition.`;
+Produce exactly ${count} problems.
+`.trim();
 }
